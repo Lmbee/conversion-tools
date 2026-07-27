@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Image to PDF Converter</h1>
+        <p class="subtitle">Upload images and convert them to a single PDF file</p>
+        
+        <div class="upload-section" id="pasteArea">
+            <input type="file" id="imageInput" accept="image/*" multiple hidden>
+            <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                Choose Images
+            </button>
+            <p class="info">Select one or more images (JPG, PNG, GIF, etc.) or paste with Ctrl+V / Cmd+V</p>
+        </div>
+
+        <div id="imagePreviewContainer" class="preview-container"></div>
+
+        <div id="actionButtons" class="action-buttons" style="display: none;">
+            <div class="orientation-section">
+                <label class="orientation-label">PDF Layout:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="orientation" value="portrait" checked>
+                        <span>📄 Portrait</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="orientation" value="landscape">
+                        <span>📃 Landscape</span>
+                    </label>
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="clear-btn" onclick="clearAll()">Clear All</button>
+                <button class="generate-btn" onclick="generatePDF()">Generate PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
